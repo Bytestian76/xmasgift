@@ -58,6 +58,7 @@ npm run build   # 生成 index.html，双击即可打开
 
 ## 授权
 
-Three.js、Great Vibes、Cormorant Garamond、龙藏体、Pinyon Script
-均为开源库/字体，许可证随构建产物内嵌。音乐与信纸素材请自行
-确认使用范围。
+代码采用 MIT 许可证（见 LICENSE）。Three.js、Great Vibes、
+Cormorant Garamond、龙藏体、Pinyon Script 均为开源库/字体，
+许可证随构建产物内嵌。音乐与信纸素材不在 MIT 授权范围内，
+请自行确认使用范围。
