@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Christmas">
+  <defs>
+    <radialGradient id="night" cx=".45" cy=".18" r=".88">
+      <stop stop-color="#193456"/>
+      <stop offset="1" stop-color="#040d20"/>
+    </radialGradient>
+    <linearGradient id="silk" x1=".24" y1="0" x2=".76" y2="1">
+      <stop stop-color="#ffdf91"/>
+      <stop offset=".4" stop-color="#fff3c4"/>
+      <stop offset=".75" stop-color="#ffcf69"/>
+      <stop offset="1" stop-color="#ffe6a7"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#night)"/>
+  <path fill="#ffe19b" d="M32 2Q33.7 10.6 42 12 33.7 13.6 32 21 30.3 13.6 22 12 30.3 10.6 32 2Z"/>
+  <path transform="translate(10.75 5.5) scale(1.25)" fill="none" stroke="url(#silk)" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" d="M23 15c-5-5-17 4-12 5s22-4 15-2S1 29 8 28s25-5 21-3S-4 39 5 38s23-6 26-3-1 6-9 7"/>
+</svg>
