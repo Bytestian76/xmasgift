@@ -1,0 +1,228 @@
+#noel-post {
+  --np-ink:#1c2846;
+  --np-brass:#b7863e;
+  --np-width:min(44vw,64vh,622px);
+  --np-height:calc(var(--np-width)*1.35492);
+  position:absolute;
+  z-index:5;
+  left:26.3%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  margin:0;
+  outline:0;
+  color-scheme:light;
+  color:var(--np-ink);
+  font:16px/1.6 'Kaiti SC','STKaiti','KaiTi',var(--cn);
+  text-align:left;
+  user-select:text;
+  -webkit-user-select:text;
+  pointer-events:none;
+}
+#noel-post[open]{display:block}
+#noel-post [hidden]{display:none!important}
+.np-stage,.np-deck {position:relative;width:var(--np-width);height:var(--np-height)}
+.np-deck {perspective:1400px;container-type:inline-size;transform:rotate(-2.2deg)}
+.np-sheet {
+  position:absolute;
+  inset:0;
+  z-index:1;
+  margin:0;
+  padding:0;
+  pointer-events:auto;
+  background:url("paper:cotton") center/100% 100% no-repeat;
+  filter:drop-shadow(0 12px 22px #0005) drop-shadow(-2px 4px 4px #120c0a47);
+}
+.np-heading {
+  position:absolute;
+  left:11.4%;
+  top:8.3%;
+  font:400 calc(var(--np-width)*.073)/1.04 "Great Vibes",cursive;
+  color:var(--np-ink);
+  --np-ink:#7a201a;
+  opacity:.91;
+  transform:rotate(-3deg);
+  transform-origin:left;
+  mix-blend-mode:multiply;
+}
+.np-heading>span{display:inline-block;white-space:nowrap}
+.np-read {
+  position:absolute;
+  inset:20% 13% 8% 12%;
+  padding:0;
+  margin:0;
+  font-size:16px;
+  line-height:1.72;
+  overflow-wrap:anywhere;
+  overflow:hidden;
+  mix-blend-mode:multiply;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:pan-y;
+}
+.np-read h2,.np-read p,.np-read footer {
+  white-space:pre-wrap;
+  position:static;
+  color:inherit;
+  font:inherit;
+  padding:0;
+  margin:0;
+  text-align:left;
+}
+.np-read h2{max-width:68%;min-height:calc(var(--np-width)*.093);font-size:1.45em}
+.np-read p{margin:.48em 0 .78em}
+.np-read footer,.np-date{text-align:right}
+.np-read footer{font-size:1.45em}
+.np-date{opacity:.76;font-size:.72em;line-height:1.55}
+.np-lines,.np-row{display:block}
+.np-lines{text-wrap:balance}
+.np-unit{display:inline-block;white-space:nowrap}
+.np-gap{display:block;height:.39em;line-height:0;overflow:hidden}
+.np-character {
+  display:inline-block;
+  position:relative;
+  vertical-align:-.12em;
+  height:1em;
+  line-height:1;
+  white-space:nowrap;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+}
+.np-character svg {
+  position:absolute;
+  top:0;left:0;
+  width:100%;height:100%;
+  fill:var(--np-ink);
+  overflow:visible;
+  pointer-events:none;
+}
+.np-character::selection{background:#c9975059;color:transparent}
+body[data-phase=read] #world{cursor:pointer}
+@media (max-aspect-ratio:9/10),(max-width:695px) and (orientation:portrait){
+  #noel-post{
+    --np-width:min(89vw,42vh,562px);
+    left:50%;top:auto;bottom:max(2.5vh,env(safe-area-inset-bottom));transform:translateX(-50%)
+  }
+  @supports (height:1dvh){
+    #noel-post{--np-width:min(89vw,42dvh,562px)}
+  }
+  .np-read{top:24%;line-height:1.65}
+  .np-heading{top:7.5%;font-size:calc(var(--np-width)*.079)}
+  .np-heading>span{display:block}
+}
+.np-read.np-overflow{
+  top:29.5%;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#b58d5366 transparent;
+}
+@supports selector(::-webkit-scrollbar) {
+  .np-read.np-overflow{scrollbar-width:auto;scrollbar-color:auto}
+  .np-overflow::-webkit-scrollbar{width:3px}
+  .np-overflow::-webkit-scrollbar-thumb{background:#b58d535c;border-radius:4px}
+}
+.np-read:focus-visible {outline:1px dashed var(--np-brass);outline-offset:4px}
+.np-powder{position:absolute;z-index:2;inset:-7% -4%;pointer-events:none;overflow:hidden}
+.np-powder i{
+  position:absolute;top:0;left:4.3%;
+  background:#fffdfa;
+  width:clamp(2px,.65cqw,4px);
+  aspect-ratio:1;
+  border-radius:50%;
+  box-shadow:0 0 1.4cqw .22cqw #fffaeccc;
+  opacity:0;
+}
+.np-powder i:nth-child(2){left:95%;--np-lag:-3.2s;--np-speed:12s}
+.np-powder i:nth-child(3){left:1.2%;--np-lag:-7s;--np-speed:13s}
+.np-powder i:nth-child(4){left:91%;--np-lag:-10s;--np-speed:17s}
+.np-powder i:nth-child(5){left:5.4%;--np-lag:-6.4s;--np-speed:10s}
+@media(prefers-reduced-motion:no-preference){
+ .np-powder i{animation:np-flurry var(--np-speed,15s) var(--np-lag,-4s) linear infinite}
+}
+@keyframes np-flurry{
+ 0%{transform:translate(0,-2cqw)}
+ 16%{opacity:.24}
+ 35%{transform:translate(2.1cqw,46cqw);opacity:.62}
+ 66%{transform:translate(-.99cqw,97cqw);opacity:.29}
+ 100%{transform:translate(1.25cqw,152cqw)}
+}
+/* The paper travels between the front pocket and the burgundy lining. */
+.np-mail {display:none}
+@media (prefers-reduced-motion:no-preference) {
+  /* Let the browser re-rasterize the type on the page once the transform
+     finishes. Keeping the animated layer would blur fractional positions. */
+  #noel-post[open].np-unseal .np-mail {
+    display: block;
+    position: absolute;
+    top: 25%;
+    left: -2%;
+    width: 104%;
+    height: 51%;
+    perspective: 1100px;
+    pointer-events: none;
+    animation: np-drop 1.25s both;
+  }
+  #noel-post[open].np-unseal .np-sheet {animation:np-pull 1.25s backwards}
+  #noel-post[open].np-unseal .np-sheet, #noel-post[open].np-unseal .np-mail{animation-delay:.12s}
+  #noel-post[open].np-unseal.np-quick .np-sheet{animation:np-enter .42s cubic-bezier(.22,.82,.2,1) backwards}
+  .np-back {
+    background: linear-gradient(#480815,#ac2a29);
+    box-shadow: 0 20px 52px #0009;
+  }
+  .np-front {z-index:2}
+  .np-fold,.np-bottom,.np-lining,.np-flap,.np-top {position:absolute;inset:0}
+  .np-fold {
+    background: linear-gradient(100deg,#a21823,#74121f 49%,#b3292c);
+    clip-path: polygon(0 0,50% 64%,100% 0,100% 100%,0 100%);
+  }
+  .np-bottom {
+    background: linear-gradient(120deg,#87141b,#b62c2e 46%,#931320);
+    clip-path: polygon(0 100%,47% 44%,50% 42%,53% 44%,100% 100%);
+    box-shadow: inset 0 -1px 0 #f3b45066;
+  }
+  .np-bottom::after,.np-top::after,.np-top::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #f8cf79bd;
+  }
+  .np-bottom::after {clip-path:polygon(3% 98%,50% 44.4%,97% 98%,3% 98%,3.9% 97.6%,96.1% 97.6%,50% 45.2%,3.9% 97.6%)}
+  .np-lining,.np-flap {
+    height: 65%;
+    transform-origin: 50% 0;
+    animation: np-lift .48s .22s ease-in-out both;
+  }
+  .np-flap {backface-visibility:hidden;filter:drop-shadow(0 4px 5px #40031170)}
+  .np-lining,.np-top {clip-path:polygon(0 0,100% 0,52% 96%,50% 98%,48% 96%)}
+  .np-lining {
+    background: repeating-linear-gradient(-45deg,#ffda830f 0 1px,transparent 1px 8px),
+                repeating-linear-gradient(45deg,#ffda830f 0 1px,transparent 1px 8px),
+                linear-gradient(#5c0918,#ac2827);
+  }
+  .np-top {background:linear-gradient(150deg,#c93938,#8d1120)}
+  .np-top::after {clip-path:polygon(2% 0,50% 94%,98% 0,97.3% 0,50% 92.6%,2.7% 0)}
+  .np-top::before {clip-path:polygon(4% 0,50% 90%,96% 0,95.7% 0,50% 89.4%,4.3% 0)}
+  .np-wax {
+    position: absolute;
+    width: 14%;
+    left: 43%;
+    top: 86%;
+    transform: translateY(-50%) rotate(-10deg);
+    filter: drop-shadow(0 4px 4px #48030180);
+  }
+}
+@keyframes np-enter {from{opacity:0;transform:translateY(13%) rotateX(15deg) scale(.9)}}
+@keyframes np-drop {
+  0% {opacity:0;transform:translateY(32%) scale(.65) rotate(-5deg)}
+  20% {opacity:1;transform:translateY(0) scale(.96)}
+  44% {transform:translateY(6%) scale(1)}
+  62% {opacity:1;transform:translateY(37%) scale(1)}
+  100% {visibility:hidden;opacity:0;transform:translateY(145%) scale(1.05)}
+}
+@keyframes np-lift {from{transform:rotateX(0)}to{transform:rotateX(180deg)}}
+@keyframes np-pull {
+  0%,36% {opacity:0;clip-path:inset(0 0 61%);transform:translateY(25%) scale(.93)}
+  46% {opacity:1;clip-path:inset(0 0 51%);transform:translateY(20%) scale(.95)}
+  68% {clip-path:inset(0 0 11%);transform:translateY(-2%) scale(.965)}
+  84% {clip-path:inset(0)}
+  100% {opacity:1;transform:none}
+}
