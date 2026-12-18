@@ -62,3 +62,7 @@ npm run build   # 生成 index.html，双击即可打开
 Cormorant Garamond、龙藏体、Pinyon Script 均为开源库/字体，
 许可证随构建产物内嵌。音乐与信纸素材不在 MIT 授权范围内，
 请自行确认使用范围。
+
+## 社区
+
+本项目在 [LINUX DO](https://linux.do) 社区分享推广，感谢佬友们的反馈与支持。
