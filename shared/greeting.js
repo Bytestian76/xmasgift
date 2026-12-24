@@ -1,6 +1,6 @@
 // Keep the sample in the dressing room and both reading modes identical.
 export const greeting={
-  to:"亲爱的你",
-  message:"今年的圣诞树上，我给你留了一颗星。\n\n愿你忙完一天，推开门，有暖黄的灯，有热腾腾的饭，也有人笑着接过你手里的东西。\n\n圣诞快乐。新的一年，记得把喜欢的日子，多过几遍。",
-  from:"想念你的人"
+  to:"Yare",
+  message:"Amor mio, desearia poder darte algo más elaborado pero no tuve el suficiente tiempo de preparar algo bonito y con cuidado, asi que hice lo que mejor se hacer: cosas bonitas para alegrar a la gente usando lo que si se hacer bien jsjsj :3.\n\nNo tienes idea de lo feliz que soy a tu lado, eres preciosa, cada mensajito tuyo de animo y cada cosa que hago contigo, ya sea simplemente hablar, ver juntos una peli o quedar viendonos el uno al otro en videollamada, me lleva a enamorarme cada día más de ti.\n\nTe adoro y eres lo mejor que me pudo traer santa claus de navidad este año. Te amo x2",
+  from:"Lunen"
 };

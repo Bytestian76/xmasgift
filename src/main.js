@@ -28,11 +28,11 @@ async function sound(){
   const active=await window.WinterMusic.setPlaying(want);
   if(playing!==want)return;
   playing=active;
-  if(want&&!active)notify("当前浏览器无法播放音乐");
-  else if(want&&active)notify("没声音的话，检查一下手机静音开关");
+  if(want&&!active)notify("Este navegador no puede reproducir la música");
+  else if(want&&active)notify("Si no se oye, revisa el interruptor de silencio");
   $("music").setAttribute("aria-pressed",String(playing));
-  $("music").setAttribute("aria-label",playing?"暂停音乐":"播放音乐");
-  $("music").title=playing?"暂停音乐":"播放音乐";
+  $("music").setAttribute("aria-label",playing?"Pausar música":"Reproducir música");
+  $("music").title=playing?"Pausar música":"Reproducir música";
 }
 
 function start(){
@@ -43,8 +43,8 @@ function start(){
   // objects carry a different Object.prototype and fail plain-object checks.
   const card=payload?.preview?JSON.parse(window.frameElement?.treeDraftJSON??'null'):payload;
   const design=normalizeDesign(card?.design);
-  const crownName={star:'星星',heart:'爱心',snow:'雪花'}[design.topper];
-  $("star").setAttribute('aria-label','点树顶'+crownName+'，打开表白信');
+  const crownName={star:'estrella',heart:'corazón',snow:'copo de nieve'}[design.topper];
+  $("star").setAttribute('aria-label','Toca la '+crownName+' de la copa para abrir la carta');
   const hosted=card?.hosted===true;
   const iosWeChat=isIOSWeChat(navigator);
   const budget=createRenderBudget(iosWeChat);
@@ -134,7 +134,7 @@ function start(){
   if(design.lightColor){
     const own=document.createElement('button');
     own.type='button';own.dataset.theme='3';
-    own.title='原作灯光 '+design.lightColor;
+    own.title='Luz original '+design.lightColor;
     own.setAttribute('aria-label',own.title);
     own.style.setProperty('--own-light',design.lightColor);
     colors[0].parentElement.append(own);
@@ -144,12 +144,14 @@ function start(){
     phase=body.dataset.phase=value;
     $("unwrap").inert=value!=="idle";
     main.inert=value!=="free";
-    canvas.setAttribute('aria-label',value==="free"?"圣诞树，拖动旋转，滚轮缩放，点击或按空格散开星光"+"，点树顶"+crownName+"或按回车读信":value==="read"?"圣诞树与雪村，按 Esc 收起信笺":value==="idle"?"星光礼盒，点击或按空格拆封":"正在拆封，按 Esc 跳过");
+    canvas.setAttribute('aria-label',value==="free"?"Árbol de Navidad: arrastra para girar, usa la rueda para acercar, haz clic o pulsa Espacio para abrir estrellas, toca la "+crownName+" de la copa o pulsa Enter para leer la carta":value==="read"?"Árbol de Navidad y aldea nevada, pulsa Esc para cerrar la carta":value==="idle"?"Caja de luz estelar, haz clic o pulsa Espacio para abrir":"Abriendo regalo, pulsa Esc para saltar");
   };
   if(hosted){
     body.classList.add("hosted");
-    document.querySelector(".wish").textContent="给 "+card.to+" 的圣诞树";
-    $("open").lastChild.textContent="点树顶"+crownName+"，重读来信";
+    document.querySelector(".wish").textContent="El árbol de Navidad de "+card.to;
+    $("open").lastChild.textContent="Toca la "+crownName+" para releer la carta";
+  }
+  if(design.lightColor||card?.theme){
     color(design.lightColor?3:Math.max(0,["gold","blue","pink"].indexOf(card.theme)));
     customWeight=+(palette===3);
     blue=+(palette===1);pink=+(palette===2);
@@ -211,7 +213,7 @@ function start(){
     for(const node of [$("again"),$("music"),$("hint"),$("replay"),document.querySelector(".deck")])node.inert=fullscreen;
     main.inert=fullscreen||view!==0;
     $("focus").setAttribute("aria-pressed",String(fullscreen));
-    $("focus").title=fullscreen?"返回赏玩":"沉浸模式";
+    $("focus").title=fullscreen?"Volver a la vista":"Modo inmersivo";
     $("focus").setAttribute("aria-label",$("focus").title);
     z=1;aimTilt=0;
   }
@@ -223,7 +225,7 @@ function start(){
     main.inert=fullscreen||i!==0||phase!=="free";
     views.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
     $("lens").querySelector("span").textContent=views[i].textContent;
-    $("lens").title="切换至"+views[(i+1)%4].textContent;
+    $("lens").title="Cambiar a "+views[(i+1)%4].textContent;
   }
   views.forEach((b,i)=>b.onclick=()=>selectView(i));
   $("lens").onclick=()=>selectView((view+1)%4);
@@ -240,7 +242,7 @@ function start(){
     if(view===3)selectView(0);
     z=1;aimTilt=0;
     expanded=!expanded;
-    instruction.textContent=expanded?"轻点重聚星光":"轻点绽放星光";
+    instruction.textContent=expanded?"Toca para reunir estrellas":"Toca para abrir estrellas";
     play(expanded?"star":"open");
   }
   $("hint").onclick=bloom;
@@ -249,7 +251,7 @@ function start(){
     if(post.isOpen())return;
     if(fullscreen)immersive();
     pointers.clear();selectView(0);
-    expanded=false;instruction.textContent="轻点绽放星光";
+    expanded=false;instruction.textContent="Toca para abrir estrellas";
     quickRead=phase==="free";
     setPhase("read");
     post.open(quickRead);
@@ -278,7 +280,7 @@ function start(){
       weights=[1,0,0,0];
       rot=-.04;zoom=1;
       burst=shape=expansion=tilt=focus=spin=wind=charge=0;
-      expanded=false;instruction.textContent="轻点绽放星光";
+      expanded=false;instruction.textContent="Toca para abrir estrellas";
     }
     if(fx)score.start();
     sec=0;
@@ -300,7 +302,7 @@ function start(){
   $("fx").onclick=()=>{
     fx=!fx; muted=!fx;
     $("fx").setAttribute("aria-pressed",String(fx));
-    $("fx").title=fx?"关闭演出声音":"打开演出声音";
+    $("fx").title=fx?"Silenciar efectos":"Activar efectos";
     if(!fx)score.stop();
     else if(phase==="show")score.start(sec);
     else score.prime();

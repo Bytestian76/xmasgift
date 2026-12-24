@@ -115,6 +115,38 @@ body[data-phase=read] #world{cursor:pointer}
   scrollbar-width:thin;
   scrollbar-color:#b58d5366 transparent;
 }
+#noel-post.np-latin{font-family:var(--en),"Cormorant Garamond",Georgia,serif}
+#noel-post.np-latin .np-heading{
+  font:400 calc(var(--np-width)*.084)/1.04 "Great Vibes",cursive;
+  top:7.2%;
+}
+#noel-post.np-latin .np-read{
+  inset:20.5% 12.5% 8% 12.5%;
+  line-height:1.42;
+}
+#noel-post.np-latin .np-read h2{
+  min-height:0;
+  font-family:"Great Vibes",cursive;
+  font-size:1.85em;
+  line-height:1.15;
+  margin-bottom:.12em;
+}
+#noel-post.np-latin .np-read p{margin:.32em 0 .6em}
+#noel-post.np-latin .np-lines{text-wrap:pretty}
+#noel-post.np-latin .np-gap{height:.52em}
+#noel-post.np-latin .np-read footer{
+  font-family:"Great Vibes",cursive;
+  font-size:1.9em;
+  line-height:1.1;
+}
+#noel-post.np-latin .np-date{
+  font-style:italic;
+  font-size:.82em;
+  margin-top:.15em;
+}
+@media (max-aspect-ratio:9/10),(max-width:695px) and (orientation:portrait){
+  #noel-post.np-latin .np-read{inset:23.5% 12% 8% 12%;line-height:1.38}
+}
 @supports selector(::-webkit-scrollbar) {
   .np-read.np-overflow{scrollbar-width:auto;scrollbar-color:auto}
   .np-overflow::-webkit-scrollbar{width:3px}

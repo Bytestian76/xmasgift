@@ -1,60 +1,60 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050d20">
-<title>圣诞星愿</title>
+<title>Para mi Novia</title>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
   <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <style>/*STYLE*/</style>
 </head>
-<body data-phase="idle" data-color="0">
-<canvas id="world" tabindex="0" aria-label="星光礼盒，点击或按空格拆封"></canvas>
+<body data-phase="idle" data-color="1">
+<canvas id="world" tabindex="0" aria-label="Caja de luz estelar, haz clic o pulsa Espacio para abrir"></canvas>
 <div id="veil"></div>
-<button id="star" type="button" aria-label="点树顶星星，打开表白信" title="打开表白信" hidden></button>
+<button id="star" type="button" aria-label="Toca la estrella de la copa para abrir la carta" title="Abrir la carta" hidden></button>
 <header>
- <button id="again" title="打开圣诞来信"><svg viewBox="0 0 24 22"><rect x="1.5" y="2.5" width="21" height="17" rx="2.2"/><path d="m2 4 10 8L22 4"/></svg>展信</button>
+ <button id="again" title="Abrir carta de Navidad"><svg viewBox="0 0 24 22"><rect x="1.5" y="2.5" width="21" height="17" rx="2.2"/><path d="m2 4 10 8L22 4"/></svg>Carta</button>
  <div class="controls">
-  <button id="skip" aria-label="跳过演出">跳过<svg viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9-12 6 6-6 6"/></svg></button>
-  <button id="fx" aria-label="演出声音" aria-pressed="true" title="关闭演出声音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path d="M16 8q4 4 0 8m3-11q6 7 0 14"/><path d="m16 9 6 6m0-6-6 6"/></svg></button>
-  <button id="music" aria-label="播放音乐" aria-pressed="false" title="播放《平安夜》"><svg viewBox="0 0 24 24"><path d="M9 17.5V6l11-2.8v12M9 9l11-2.6"/><g fill="currentColor"><ellipse cx="6" cy="18" rx="3" ry="2.15" transform="rotate(-20 6 18)"/><ellipse cx="17" cy="15.5" rx="3" ry="2.15" transform="rotate(-20 17 15.5)"/></g></svg><span class="bars"><i></i><i></i><i></i><i></i></span></button>
-  <button id="focus" aria-label="沉浸模式" title="沉浸模式" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/><path d="M9 4v5H4m11-5v5h5M4 15h5v5m6 0v-5h5"/></svg></button>
+  <button id="skip" aria-label="Saltar animación">Saltar<svg viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9-12 6 6-6 6"/></svg></button>
+  <button id="fx" aria-label="Sonido de la animación" aria-pressed="true" title="Silenciar efectos"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path d="M16 8q4 4 0 8m3-11q6 7 0 14"/><path d="m16 9 6 6m0-6-6 6"/></svg></button>
+  <button id="music" aria-label="Reproducir música" aria-pressed="false" title="Reproducir «Noche de Paz»"><svg viewBox="0 0 24 24"><path d="M9 17.5V6l11-2.8v12M9 9l11-2.6"/><g fill="currentColor"><ellipse cx="6" cy="18" rx="3" ry="2.15" transform="rotate(-20 6 18)"/><ellipse cx="17" cy="15.5" rx="3" ry="2.15" transform="rotate(-20 17 15.5)"/></g></svg><span class="bars"><i></i><i></i><i></i><i></i></span></button>
+  <button id="focus" aria-label="Modo inmersivo" title="Modo inmersivo" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/><path d="M9 4v5H4m11-5v5h5M4 15h5v5m6 0v-5h5"/></svg></button>
  </div>
 </header>
-<button id="unwrap" aria-label="点击拆封，或长按蓄力">
- <span class="invite"><i></i><span>点击拆封</span><i></i></span>
- <span class="gestures">长按蓄力<em></em>沿缝划开</span>
+<button id="unwrap" aria-label="Haz clic para abrir o mantén pulsado para cargar">
+ <span class="invite"><i></i><span>Abrir regalo</span><i></i></span>
+ <span class="gestures">Mantén pulsado<em></em>Desliza por la cinta</span>
  <span class="meter"></span>
 </button>
 <main>
- <div class="eyebrow"><i></i>December 25<i></i></div>
- <h1 lang="en"><span>Merry</span> <span>Christmas</span></h1>
+ <div class="eyebrow"><i></i>25 de diciembre<i></i></div>
+ <h1 lang="es"><span>Feliz</span> <span>Navidad</span></h1>
  <div class="sparkle"><svg viewBox="0 0 196 28" fill="currentColor"><path d="M0 14 76 13.5 79 11l3 3-3 3-3-2.5zM98 0q1.3 12.2 10 14-8.7 1.8-10 14-1.3-12.2-10-14 8.7-1.8 10-14Zm98 14-76-.5-3-2.5-3 3 3 3 3-2.5z"/></svg></div>
  <div class="lower">
-  <p class="wish" aria-live="polite">愿你眼里有星光，心中有暖意</p>
-  <button id="open"><svg viewBox="0 0 26 22"><rect x="1.5" y="2.5" width="23" height="17" rx="2.2"/><path d="m2 4 11 8L24 4m-22 14 8-8m14 8-8-8"/><path fill="currentColor" stroke="none" d="M13 15c-2-1.5-4-2.9-4-4.6 0-2.2 2.5-2.8 4-1.2 1.5-1.6 4-1 4 1.2 0 1.7-2 3.1-4 4.6Z"/></svg>打开圣诞来信</button>
+  <p class="wish" aria-live="polite">Para ti, Yare, mi estrella</p>
+  <button id="open"><svg viewBox="0 0 26 22"><rect x="1.5" y="2.5" width="23" height="17" rx="2.2"/><path d="m2 4 11 8L24 4m-22 14 8-8m14 8-8-8"/><path fill="currentColor" stroke="none" d="M13 15c-2-1.5-4-2.9-4-4.6 0-2.2 2.5-2.8 4-1.2 1.5-1.6 4-1 4 1.2 0 1.7-2 3.1-4 4.6Z"/></svg>Abrir carta de Navidad</button>
  </div>
 </main>
-<button class="hint" id="hint"><svg viewBox="0 0 30 20"><path d="M6 16c-8-3-5-11 9-11s18 8 7 11M19 13l-3 3 3 3M15 2v6"/></svg><span>拖动旋转</span><b></b><span class="action">轻点绽放星光</span></button>
-<nav class="deck" aria-label="场景控制">
- <div class="angles" aria-label="电影机位" role="group">
-  <button id="lens" title="切换机位" aria-label="切换机位"><svg viewBox="0 0 24 24"><path d="M3 6h4l2-2h6l2 2h4q1 0 1 1v12H2V7q0-1 1-1Z"/><circle cx="12" cy="12.5" r="4"/></svg><span>全景</span></button>
-  <button data-view="0" aria-pressed="true">全景</button>
-  <button data-view="1" aria-pressed="false">仰望</button>
-  <button data-view="2" aria-pressed="false">俯瞰</button>
-  <button data-view="3" aria-pressed="false">特写</button>
+<button class="hint" id="hint"><svg viewBox="0 0 30 20"><path d="M6 16c-8-3-5-11 9-11s18 8 7 11M19 13l-3 3 3 3M15 2v6"/></svg><span>Arrastra para girar</span><b></b><span class="action">Toca para abrir estrellas</span></button>
+<nav class="deck" aria-label="Controles de la escena">
+ <div class="angles" aria-label="Ángulos de cámara" role="group">
+  <button id="lens" title="Cambiar ángulo" aria-label="Cambiar ángulo"><svg viewBox="0 0 24 24"><path d="M3 6h4l2-2h6l2 2h4q1 0 1 1v12H2V7q0-1 1-1Z"/><circle cx="12" cy="12.5" r="4"/></svg><span>General</span></button>
+  <button data-view="0" aria-pressed="true">General</button>
+  <button data-view="1" aria-pressed="false">Abajo</button>
+  <button data-view="2" aria-pressed="false">Arriba</button>
+  <button data-view="3" aria-pressed="false">Detalle</button>
  </div>
- <div class="themes" aria-label="星光配色" role="group">
-  <button data-theme="0" title="香槟金" aria-label="香槟金" aria-pressed="true"></button>
-  <button data-theme="1" title="极光蓝" aria-label="极光蓝" aria-pressed="false"></button>
-  <button data-theme="2" title="樱花粉" aria-label="樱花粉" aria-pressed="false"></button>
+ <div class="themes" aria-label="Paleta de luces" role="group">
+  <button data-theme="0" title="Oro champán" aria-label="Oro champán" aria-pressed="false"></button>
+  <button data-theme="1" title="Azul aurora" aria-label="Azul aurora" aria-pressed="true"></button>
+  <button data-theme="2" title="Rosa cerezo" aria-label="Rosa cerezo" aria-pressed="false"></button>
  </div>
 </nav>
-<button id="replay"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1.5 7M4 4v6h6"/></svg>再拆一次</button>
+<button id="replay"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1.5 7M4 4v6h6"/></svg>Volver a abrir</button>
 <div id="status" role="status"></div>
-<script id="personal" type="application/json">null</script>
+<script id="personal" type="application/json">{"to":"Yare","from":"Lunen","theme":"blue","message":"Amor mio, desearia poder darte algo más elaborado pero no tuve el suficiente tiempo de preparar algo bonito y con cuidado, asi que hice lo que mejor se hacer: cosas bonitas para alegrar a la gente usando lo que si se hacer bien jsjsj :3.\n\nNo tienes idea de lo feliz que soy a tu lado, eres preciosa, cada mensajito tuyo de animo y cada cosa que hago contigo, ya sea simplemente hablar, ver juntos una peli o quedar viendonos el uno al otro en videollamada, me lleva a enamorarme cada día más de ti.\n\nTe adoro y eres lo mejor que me pudo traer santa claus de navidad este año. Te amo x2"}</script>
 <script id="np-glyphs" type="application/octet-stream">/*GREET*/</script>
 <script id="np-library" type="application/octet-stream">/*INK*/</script>
 <script id="recordings" type="application/json">/*AUDIO*/</script>

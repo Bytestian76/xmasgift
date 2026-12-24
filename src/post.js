@@ -34,7 +34,7 @@ function markup() {
     <div class="np-deck">
       ${envelope()}
       <article class="np-sheet">
-        <div class="np-heading" aria-label="Merry Christmas"></div>
+        <div class="np-heading" aria-label="Feliz Navidad"></div>
         <section class="np-read" tabindex="-1">
           <h2></h2><p></p><footer></footer><div class="np-date"></div>
         </section>
@@ -50,7 +50,7 @@ export function initPost({play,getCard,onFold}) {
   dialog.id = "noel-post";
   dialog.className="np-unseal";
   dialog.tabIndex=-1;
-  dialog.setAttribute("aria-label","圣诞来信");
+  dialog.setAttribute("aria-label","Carta de Navidad");
   dialog.innerHTML = markup();
   document.body.append(dialog);
   const find = sel=>dialog.querySelector(sel);
@@ -85,8 +85,8 @@ export function initPost({play,getCard,onFold}) {
     read.classList.remove("np-overflow");
     const width=deck.clientWidth;
     const lines=read.querySelectorAll(".np-row");
-    let low=lines.length?width*.038:Math.min(width*.055,16);
-    let high=width*.052;
+    let low=dialog.classList.contains("np-latin")?width*.024:(lines.length?width*.038:Math.min(width*.055,16));
+    let high=dialog.classList.contains("np-latin")?width*.046:width*.052;
     // Grow to the available sheet, keeping the seven lines of the example
     // intact. Very long personal letters scroll inside the ink area only.
     for (let i=0; i<7; i++) {
@@ -103,8 +103,37 @@ export function initPost({play,getCard,onFold}) {
 
   function typeset(letter) {
     const {to,message,from}=letter;
-    const {write,render}=handwriting();
+    const hasCJK=/[\u3000-\u9fff]/.test(to+message+from);
     const heading=find(".np-heading");
+    const prose=find(".np-read p");
+    const year=letter.year||new Date(Date.now()+28800000).getUTCFullYear();
+    if(!hasCJK){
+      dialog.classList.add("np-latin");
+      heading.setAttribute("aria-label","Feliz Navidad");
+      for(const word of ["Feliz","Navidad"]){
+        const el=document.createElement("span");
+        el.textContent=word;
+        if(heading.firstChild)heading.append(" ");
+        heading.append(el);
+      }
+      find(".np-read h2").textContent=to+(/[，,。！!：:、?？~～]$/.test(to)?"":":");
+      for(const line of message.split(/(\n\n)/)){
+        const paragraph=document.createElement("span");
+        if(line==="\n\n"){
+          paragraph.className="np-gap";
+          paragraph.textContent=line;
+        }else{
+          paragraph.className="np-lines";
+          paragraph.textContent=line;
+        }
+        prose.append(paragraph);
+      }
+      find(".np-read footer").textContent=from;
+      find(".np-date").textContent="Navidad de "+year;
+      fitLetter();
+      return;
+    }
+    const {write,render}=handwriting();
     for(const word of ["Merry","Christmas"]){
       const el=document.createElement("span");
       write(el,word,true);
@@ -112,7 +141,6 @@ export function initPost({play,getCard,onFold}) {
       heading.append(el);
     }
     write(find(".np-read h2"),to+(/[，,。！!：:、?？~～]$/.test(to)?"":"："));
-    const prose=find(".np-read p");
     for(const line of message.split(/(\n\n)/)){
       const paragraph=document.createElement("span");
       if(line==="\n\n"){
@@ -133,7 +161,6 @@ export function initPost({play,getCard,onFold}) {
       prose.append(paragraph);
     }
     write(find(".np-read footer"),from);
-    const year=letter.year||new Date(Date.now()+28800000).getUTCFullYear();
     write(find(".np-date"),String(year).replace(/\d/g,d=>"〇一二三四五六七八九"[+d])+"年 冬");
     render(fitLetter).catch(()=>fitLetter());
   }
